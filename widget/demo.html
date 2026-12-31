@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OmniAgent Shadow DOM Widget Demo</title>
+    <!-- Intentionally aggressive host styles to verify Shadow DOM isolation -->
+    <style>
+      body { font-family: Georgia, serif; background: #fefce8; color: #713f12; padding: 48px; }
+      button { background: #dc2626 !important; color: #fef08a !important; font-size: 28px !important; border-radius: 0 !important; }
+      input { background: #000 !important; color: #0f0 !important; }
+    </style>
+  </head>
+  <body>
+    <h1>Host Website with Aggressive CSS</h1>
+    <p>The buttons and inputs on this page are styled red/green/huge to verify that OmniAgent's Shadow DOM widget stays completely isolated.</p>
+    <button onclick="window.OmniAgent && window.OmniAgent.open()">Open OmniAgent via JS API</button>
+
+    <script
+      src="http://localhost:8000/static/widget.js"
+      data-platform-key="pk_live_REPLACE_WITH_YOUR_KEY"
+      data-api-host="http://localhost:8000"
+      async
+    ></script>
+  </body>
+</html>
